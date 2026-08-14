@@ -4,9 +4,15 @@ import Logo from '../assets/Logo.png'
 import { CiHeart } from "react-icons/ci";
 import { IoCartOutline } from "react-icons/io5";
 import { HiOutlineMagnifyingGlass } from "react-icons/hi2";
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
+import { useSelector } from 'react-redux';
 
 const NavBar = () => {
+
+  let navigate = useNavigate()
+
+  const data = useSelector((state)=> state.Products.Cart)
+
   return (
     <>
       <Container>
@@ -27,7 +33,10 @@ const NavBar = () => {
             </div>
             <div className='flex gap-4 items-center'>
               <CiHeart className='text-[32px]'/>
-              <IoCartOutline className='text-[32px]'/>
+              <div onClick={()=> navigate("/cart")} className='relative'>
+                <IoCartOutline className='text-[32px]'/>
+                <div className='absolute -right-2 -top-2 text-white bg-primary size-5 rounded-full text-xs flex items-center justify-center'>{data.length}</div>
+              </div>
             </div>
           </div>
         </div>

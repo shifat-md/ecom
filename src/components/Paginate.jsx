@@ -19,6 +19,7 @@ const Paginate = ({ itemsPerPage, products: productsProp }) => {
                         <div key={item.id || item.title}>
                             <Card
                                 id={item.id}
+                                productDetails={item}
                                 imgSrc={item.thumbnail}
                                 percent={item.discountPercentage}
                                 title={item.title}

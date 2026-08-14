@@ -14,7 +14,6 @@ import { FaArrowLeft } from "react-icons/fa";
 import Button from './Button';
 
 
-
 const FlashSales = () => {
 
 
@@ -88,7 +87,7 @@ const FlashSales = () => {
             <div>
               <Card
                 imgSrc={GamePad}
-                percent="-40%"
+                percent="-40"
                 title="HAVIT HV-G92 Gamepad"
                 price="160"
                 disPrice="140"
@@ -98,7 +97,7 @@ const FlashSales = () => {
             <div>
               <Card
                 imgSrc={KeyBoard}
-                percent="-35%"
+                percent="-35"
                 title="AK-900 Wired Keyboard"
                 price="1160"
                 disPrice="960"
@@ -108,7 +107,7 @@ const FlashSales = () => {
             <div>
               <Card
                 imgSrc={Monitor}
-                percent="-30%"
+                percent="-30"
                 title="IPS LCD Gaming Monitor"
                 price="400"
                 disPrice="370"
@@ -118,7 +117,7 @@ const FlashSales = () => {
             <div>
               <Card
                 imgSrc={Chair}
-                percent="-25%"
+                percent="-25"
                 title="S-Series Comfort Chair "
                 price="400"
                 disPrice="375"
@@ -128,7 +127,7 @@ const FlashSales = () => {
             <div>
               <Card
                 imgSrc={GamePad}
-                percent="-40%"
+                percent="-40"
                 title="HAVIT HV-G92 Gamepad"
                 price="160"
                 disPrice="140"
@@ -138,7 +137,7 @@ const FlashSales = () => {
             <div>
               <Card
                 imgSrc={KeyBoard}
-                percent="-35%"
+                percent="-35"
                 title="AK-900 Wired Keyboard"
                 price="1160"
                 disPrice="960"
