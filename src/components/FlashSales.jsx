@@ -57,7 +57,7 @@ const FlashSales = () => {
 
 
 
-  const conduct_date = '2026-08-30 12:12:12';
+  const conduct_date = '2026-09-30 12:12:12';
   const [count, setCount] = useState({})
 
   useEffect(() => {

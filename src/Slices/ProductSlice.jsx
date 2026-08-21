@@ -12,7 +12,14 @@ export const ProductSlice = createSlice({
       state.value = action.payload
     },
     CartReducer: (state,action) => {
-      state.Cart = [...state.Cart,action.payload]
+      let exist = state.Cart.find((item)=> item.id == action.payload.id)
+      if(!exist){
+        state.Cart = [...state.Cart,action.payload]
+        localStorage.setItem("Cart" , JSON.stringify(state.Cart))
+      }
+    },
+    removeReducer: (state,action) => {
+      state.Cart = state.Cart.filter((item)=> item.id !== action.payload)
       localStorage.setItem("Cart" , JSON.stringify(state.Cart))
     },
     

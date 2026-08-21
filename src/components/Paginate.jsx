@@ -38,7 +38,7 @@ const Paginate = ({ itemsPerPage, products: productsProp }) => {
 
     const pp = Number(itemsPerPage) || 1;
     const endOffset = itemOffset + pp;
-    console.log(`Loading items from ${itemOffset} to ${endOffset}`);
+    // console.log(`Loading items from ${itemOffset} to ${endOffset}`);
     const currentItems = items.slice(itemOffset, endOffset);
     const pageCount = items.length ? Math.ceil(items.length / pp) : 0;
 

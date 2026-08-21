@@ -24,6 +24,7 @@ const Cart = () => {
                     data.map((item)=>{
                         return <CartItem
                         imgSrc={item.thumbnail}
+                        id={item.id}
                         title={item.title}
                         price={item.price}
                         subTotal={item.price}

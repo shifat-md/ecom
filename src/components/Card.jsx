@@ -3,12 +3,43 @@ import { Rate } from 'antd'
 import { CiHeart } from "react-icons/ci";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { useNavigate } from 'react-router';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { CartReducer } from '../Slices/ProductSlice';
+import { toast, Slide } from 'react-toastify';
 
 const Card = ({ id, imgSrc, percent, title, price, disPrice, review, rating, productDetails }) => {
 
     let navigate = useNavigate()
+    const cartItems = useSelector(state => state.Products.Cart)
+
+    const notify = (isAlreadyAdded) => {
+        if (!isAlreadyAdded) {
+            toast.success('Successfully Added!', {
+                position: "top-right",
+                autoClose: 3000,
+                hideProgressBar: false,
+                closeOnClick: false,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                theme: "light",
+                transition: Slide
+            });
+            return;
+        }
+
+        toast.warn('Already Added!', {
+            position: "top-right",
+            autoClose: 3000,
+            hideProgressBar: false,
+            closeOnClick: false,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            theme: "light",
+            transition: Slide,
+        });
+    };
 
     const handleProductDetails = () => {
         if (id) {
@@ -19,8 +50,17 @@ const Card = ({ id, imgSrc, percent, title, price, disPrice, review, rating, pro
     }
 
     let dispatch = useDispatch()
-    const handleCart = ()=> {
+
+    const handleCart = () => {
+        const matchItem = cartItems.some(item => item.id === id)
+
+        if (matchItem) {
+            notify(true)
+            return
+        }
+
         dispatch(CartReducer(productDetails))
+        notify(false)
     }
 
     return (
