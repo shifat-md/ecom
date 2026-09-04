@@ -55,7 +55,7 @@ const Featured = () => {
                         </div>
                     </div>
                 </div>
-                <div className='mt-34 ml-29.25 flex justify-between'>
+                <div className='mt-34 ml-29.25 flex flex-col lg:flex-row justify-between'>
                     <div>
                         <div className='bg-secondary size-20 rounded-full relative mx-[84.5px]'>
                             <div className="absolute rounded-full bg-black size-15  top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>

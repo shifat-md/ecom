@@ -1,8 +1,9 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Container from './Container'
 import { FaAngleRight } from "react-icons/fa6";
 import Slider from "react-slick";
 import BannerImg from '../assets/banner.jpg'
+import { BiCategory } from "react-icons/bi";
 
 const Banner = () => {
 
@@ -16,23 +17,29 @@ const Banner = () => {
         autoplaySpeed: 10000,
         appendDots: dots => (
             <div>
-                <ul className='absolute bottom-8 left-[40%] translate-x-[50%]'> {dots} </ul>
+                <ul className='absolute bottom-5 lg:bottom-8 left-[20%] lg:left-[40%] translate-x-[50%]'> {dots} </ul>
             </div>
         ),
         customPaging: i => (
-            <div className='w-3.5 h-3.5 bg-secondary  rounded-full'>
+            <div className='size-2 lg:size-3.5 bg-secondary  rounded-full'>
             </div>
         )
     };
 
+    const [show, setShow] = useState(true)
+
     return (
         <div>
             <Container>
-                <div className="flex gap-10 ">
-                    <div className='w-[20%] border-r'>
-                        <ul className='text-[16px] pt-10 space-y-4'>
-                            <li className='flex gap-12 items-center'>Woman’s Fashion <FaAngleRight className='text-2xl' /> </li>
-                            <li className='flex gap-19 items-center'>Men’s Fashion <FaAngleRight className='text-2xl' /> </li>
+                <div className="flex flex-col lg:flex-row gap-5 lg:gap-10 ">
+                    <div onClick={() => setShow(!show)} className='flex items-center gap-2 lg:hidden pt-2.5'>
+                        <BiCategory/>
+                        <h5>Categories</h5>
+                    </div>
+                    <div className={`${show ? "hidden" : "block"} lg:block lg:w-[20%] lg:border-r`}>
+                        <ul className='text-[12px] lg:text-[16px] pt-2 lg:pt-10 space-y-4'>
+                            <li className='flex gap-12 items-center'>Woman’s Fashion <FaAngleRight className='text-[10px] lg:text-2xl' /> </li>
+                            <li className='flex gap-19 items-center'>Men’s Fashion <FaAngleRight className='text-[10px] lg:text-2xl' /> </li>
                             <li>Electronics</li>
                             <li>Home & Lifestyle</li>
                             <li>Medicine</li>
@@ -41,7 +48,7 @@ const Banner = () => {
                             <li>Groceries</li>
                         </ul>
                     </div>
-                    <div className='w-[80%] mt-10 min-w-0'>
+                    <div className='lg:w-[80%] mt-2.5 lg:mt-10 min-w-0'>
                         <Slider.default {...settings}>
                             <div>
                                 <img src={BannerImg} alt="" />

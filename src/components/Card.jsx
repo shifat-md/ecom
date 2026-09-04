@@ -4,13 +4,14 @@ import { CiHeart } from "react-icons/ci";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
-import { CartReducer } from '../Slices/ProductSlice';
+import { CartReducer, subTotalReducer, WishlistReducer } from '../Slices/ProductSlice';
 import { toast, Slide } from 'react-toastify';
 
 const Card = ({ id, imgSrc, percent, title, price, disPrice, review, rating, productDetails }) => {
 
     let navigate = useNavigate()
     const cartItems = useSelector(state => state.Products.Cart)
+    const wishlistItems = useSelector(state => state.Products.Wishlist)
 
     const notify = (isAlreadyAdded) => {
         if (!isAlreadyAdded) {
@@ -59,7 +60,19 @@ const Card = ({ id, imgSrc, percent, title, price, disPrice, review, rating, pro
             return
         }
 
-        dispatch(CartReducer(productDetails))
+        dispatch(CartReducer({...productDetails , quan: 1 }))
+        dispatch(subTotalReducer),
+        notify(false)
+    }
+    const handleWishCart = () => {
+        const matchItem = wishlistItems.some(item => item.id === id)
+
+        if (matchItem) {
+            notify(true)
+            return
+        }
+
+        dispatch(WishlistReducer(productDetails))
         notify(false)
     }
 
@@ -71,7 +84,7 @@ const Card = ({ id, imgSrc, percent, title, price, disPrice, review, rating, pro
                     <img onClick={handleProductDetails} src={imgSrc} className='px-10 py-8.75' alt="" />
                     <div className='absolute top-3 right-3 space-y-2'>
                         <div className=' size-8.5 flex items-center justify-center bg-white rounded-full'>
-                            <CiHeart className='text-2xl' />
+                            <CiHeart onClick={handleWishCart} className='text-2xl cursor-pointer' />
                         </div>
                         <div className='h-8.5 w-8.5 flex items-center justify-center bg-white rounded-full'>
                             <MdOutlineRemoveRedEye className='text-2xl' />

@@ -14,7 +14,7 @@ function SampleNextArrow(props) {
   const { className, style, onClick } = props;
   return (
     <div
-      className='w-11.5 h-11.5 rounded-full bg-[#F5F5F5] flex items-center justify-center absolute -top-12 right-4 cursor-pointer'
+      className='w-11.5 h-11.5 rounded-full bg-[#F5F5F5] hidden lg:flex items-center justify-center absolute -top-12 right-4 cursor-pointer'
       onClick={onClick}
     >
       <FaArrowRight className='text-2xl text-black' />
@@ -26,7 +26,7 @@ function SamplePrevArrow(props) {
   const { className, style, onClick } = props;
   return (
     <div
-      className='w-11.5 h-11.5 rounded-full bg-[#F5F5F5] flex items-center justify-center absolute -top-12 right-18 cursor-pointer'
+      className='w-11.5 h-11.5 rounded-full bg-[#F5F5F5] hidden lg:flex items-center justify-center absolute -top-12 right-18 cursor-pointer'
       onClick={onClick}
     >
       <FaArrowLeft className='text-2xl text-black ' />
@@ -44,7 +44,33 @@ const settings = {
   slidesToShow: 5,
   slidesToScroll: 3,
   nextArrow: <SampleNextArrow />,
-  prevArrow: <SamplePrevArrow />
+  prevArrow: <SamplePrevArrow />,
+  responsive: [
+        {
+          breakpoint: 1024,
+          settings: {
+            slidesToShow: 4,
+            slidesToScroll: 2,
+            infinite: true,
+            dots: false
+          }
+        },
+        {
+          breakpoint: 600,
+          settings: {
+            slidesToShow: 2,
+            slidesToScroll: 2,
+            initialSlide: 2
+          }
+        },
+        {
+          breakpoint: 570,
+          settings: {
+            slidesToShow: 1,
+            slidesToScroll: 1
+          }
+        }
+      ]
 };
 
 const Categories = () => {

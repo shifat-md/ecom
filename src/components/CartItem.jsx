@@ -1,11 +1,12 @@
 import React from 'react'
 import { MdOutlineKeyboardArrowDown, MdOutlineKeyboardArrowUp } from "react-icons/md";
 import { useDispatch } from 'react-redux';
-import removeReducer from '../Slices/ProductSlice'
+import { removeReducer , incReducer , decReducer} from '../Slices/ProductSlice'
 
-const CartItem = ({imgSrc,title,price,subTotal}) => {
+const CartItem = ({imgSrc,title,price,subTotal,id,quan}) => {
 
     let dispatch = useDispatch()
+    const quantity = Number.isFinite(Number(quan)) ? Number(quan) : 1
 
     return (
         <div>
@@ -19,11 +20,11 @@ const CartItem = ({imgSrc,title,price,subTotal}) => {
                     <h4>{price}</h4>
                 </div>
                 <div className='w-[33%]'>
-                    <div className='flex gap-2 items-center w-18 border rounded-sm py-1.5 px-3'>
-                    <h4>01</h4>
+                    <div className='flex justify-between items-center w-18 border rounded-sm py-1.5 px-3'>
+                    <h4>{quantity}</h4>
                     <div>
-                        <MdOutlineKeyboardArrowUp />
-                        <MdOutlineKeyboardArrowDown />
+                        <MdOutlineKeyboardArrowUp className='cursor-pointer' onClick={()=> dispatch(incReducer(id))} />
+                        <MdOutlineKeyboardArrowDown className='cursor-pointer' onClick={()=> dispatch(decReducer(id))} />
                     </div>
                 </div>
                 </div>
