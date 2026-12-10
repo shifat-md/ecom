@@ -1,4 +1,4 @@
-import React from 'react'
+﻿import React from 'react'
 import Container from './Container'
 import QR from '../assets/QR.png'
 import GooglePlay from '../assets/GooglePlay.png'
@@ -15,7 +15,7 @@ const Footer = () => {
             <footer>
                 <div className='bg-black text-white mt-25'>
                     <Container>
-                        <div className='flex flex-col lg:flex-row gap-21'>
+                        <div className='flex flex-col lg:flex-row gap-10 xl:gap-21'>
                             <div className='pt-20 '>
                                 <ul className='space-y-6'>
                                     <li className='font-inter text-2xl font-bold'>Exclusive</li>
