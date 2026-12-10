@@ -36,7 +36,7 @@ const BestSelling = () => {
                         <Button className='mt-5'>View All</Button>
                     </div>
                 </div>
-                <div className='flex flex-col lg:flex-wrap justify-between mt-7 lg:mt-15'>
+                <div className='flex flex-col lg:flex-row lg:flex-wrap gap-y-7 justify-between mt-7 lg:mt-15'>
                     <Card
                         imgSrc={coat}
                         percent="10"

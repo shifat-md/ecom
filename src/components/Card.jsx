@@ -100,7 +100,7 @@ const Card = ({ id, imgSrc, percent, title, price, disPrice, review, rating, pro
                             <MdOutlineRemoveRedEye className='text-2xl' />
                         </div>
                     </div>
-                    <button onClick={handleCart} className='bg-black text-white font-medium w-full py-2.25 absolute -bottom-11 group-hover:bottom-0 duration-200 ease-linear cursor-pointer'>Add to Cart</button>
+                    <button onClick={handleCart} className='bg-black text-white font-medium w-full py-2.25 absolute -bottom-11 group-hover:bottom-0 transition-all duration-300 ease-in-out cursor-pointer'>Add to Cart</button>
                 </div>
                 <h3 className='mt-4 mb-2'>{title}</h3>
                 <div className='flex gap-3'>
