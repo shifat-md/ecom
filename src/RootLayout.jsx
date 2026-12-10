@@ -6,7 +6,7 @@ import Footer from './components/Footer'
 
 const RootLayout = () => {
   return (
-    <div>
+    <div className='overflow-x-clip'>
         <Header/>
         <NavBar/>
         <Outlet/>

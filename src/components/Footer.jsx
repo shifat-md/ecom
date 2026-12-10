@@ -1,4 +1,4 @@
-﻿import React from 'react'
+import React from 'react'
 import Container from './Container'
 import QR from '../assets/QR.png'
 import GooglePlay from '../assets/GooglePlay.png'
@@ -15,8 +15,8 @@ const Footer = () => {
             <footer>
                 <div className='bg-black text-white mt-25'>
                     <Container>
-                        <div className='flex flex-col lg:flex-row gap-10 xl:gap-21'>
-                            <div className='pt-20 '>
+                        <div className='grid grid-cols-1 lg:grid-cols-5 gap-y-10 gap-x-6 xl:flex xl:flex-row xl:gap-21'>
+                            <div className='pt-20 min-w-0'>
                                 <ul className='space-y-6'>
                                     <li className='font-inter text-2xl font-bold'>Exclusive</li>
                                     <li className='text-[20px] font-semibold'>Subscribe</li>
@@ -25,36 +25,36 @@ const Footer = () => {
                                     </li>
                                 </ul>
                             </div>
-                            <div className='pt-20'>
+                            <div className='pt-20 min-w-0'>
                                 <ul className='space-y-6'>
                                     <li className='font-semibold text-[20px]'>Support</li>
-                                    <li className='w-54.25'>111 Bijoy sarani, Dhaka,  DH 1515, Bangladesh.</li>
+                                    <li className='max-w-54.25 xl:w-54.25'>111 Bijoy sarani, Dhaka,  DH 1515, Bangladesh.</li>
                                     <li>exclusive@gmail.com</li>
                                     <li>+88015-88888-9999</li>
                                 </ul>
                             </div>
-                            <div className='pt-20'>
+                            <div className='pt-20 min-w-0'>
                                 <ul className='space-y-6'>
                                     <li className='font-semibold text-[20px]'>My Account</li>
-                                    <li className='w-54.25'>Login / Register</li>
+                                    <li className='max-w-54.25 xl:w-54.25'>Login / Register</li>
                                     <li>Cart</li>
                                     <li>Wishlist</li>
                                     <li>Shop</li>
                                 </ul>
                             </div>
-                            <div className='pt-20'>
+                            <div className='pt-20 min-w-0'>
                                 <ul className='space-y-6'>
                                     <li className='font-semibold text-[20px]'>Quick Link</li>
-                                    <li className='w-54.25'>Privacy Policy</li>
+                                    <li className='max-w-54.25 xl:w-54.25'>Privacy Policy</li>
                                     <li>Terms of Use</li>
                                     <li>FAQ</li>
                                     <li>Contact</li>
                                 </ul>
                             </div>
-                            <div className='pt-20'>
+                            <div className='pt-20 min-w-0'>
                                 <ul className='space-y-6'>
                                     <li className='font-semibold text-[20px]'>Download App</li>
-                                    <li className='w-60'>Save $3 with App New User Only</li>
+                                    <li className='max-w-60 xl:w-60'>Save $3 with App New User Only</li>
                                     <div className='flex gap-2'>
                                         <div>
                                             <img src={QR} alt="" />
