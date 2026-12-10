@@ -87,10 +87,11 @@ const FlashSales = () => {
   const [count, setCount] = useState({})
 
   useEffect(() => {
-    setInterval(() => {
+    const timer = setInterval(() => {
       const countDown = countDownDateAndTime(conduct_date);
       setCount(countDown)
     }, 1000)
+    return () => clearInterval(timer)
   }, [])
 
   return (

@@ -9,7 +9,10 @@ import Monitor from '../assets/monitor.png'
 import Chair from '../assets/chair.png'
 import { CiHeart } from "react-icons/ci";
 import { Rate } from 'antd'
-import { useParams } from 'react-router'
+import { useNavigate, useParams } from 'react-router'
+import { useDispatch } from 'react-redux'
+import { CartReducer, WishlistReducer, subTotalReducer } from '../Slices/ProductSlice'
+import { toast } from 'react-toastify'
 import delivery from '../assets/delivery.png'
 import returns from '../assets/return.png'
 import SecHead from './SecHead'
@@ -18,6 +21,9 @@ import Card from './Card'
 const ProductDetails = () => {
 
     let { id } = useParams()
+    const navigate = useNavigate()
+    const dispatch = useDispatch()
+    const [qty, setQty] = useState(1)
 
     let [product, setProduct] = useState(null)
     let [images, setImages] = useState([])
@@ -27,6 +33,7 @@ const ProductDetails = () => {
         const fetchProduct = async () => {
             try {
                 const response = await fetch(`https://dummyjson.com/products/${id}`)
+                if (!response.ok) throw new Error(`Request failed: ${response.status}`)
                 const data = await response.json()
                 setProduct(data)
                 setImages(Array.isArray(data.images) ? data.images : [])
@@ -41,6 +48,17 @@ const ProductDetails = () => {
 
         if (id) fetchProduct()
     }, [id])
+
+    const handleBuyNow = () => {
+        dispatch(CartReducer({ ...product, quan: qty }))
+        dispatch(subTotalReducer())
+        navigate('/cart')
+    }
+
+    const handleWishlist = () => {
+        dispatch(WishlistReducer(product))
+        toast.success('Added to wishlist')
+    }
 
     if (loading) {
         return (
@@ -108,12 +126,12 @@ const ProductDetails = () => {
                             </div>
                             <div className='mt-6 mb-10 flex gap-4'>
                                 <div className='flex'>
-                                    <div className='border border-[#979797] size-11 text-2xl flex items-center justify-center hover:bg-primary hover:border-none hover:text-white'>-</div>
-                                    <div className='border border-[#979797] w-40 h-11 font-medium text-[20px] flex items-center justify-center hover:bg-primary hover:border-none hover:text-white'>2</div>
-                                    <div className='border border-[#979797] size-11 text-2xl flex items-center justify-center hover:bg-primary hover:border-none hover:text-white'>+</div>
+                                    <div className='border border-[#979797] size-11 text-2xl flex items-center justify-center hover:bg-primary hover:border-none hover:text-white cursor-pointer select-none' onClick={() => setQty(q => Math.max(1, q - 1))}>-</div>
+                                    <div className='border border-[#979797] w-40 h-11 font-medium text-[20px] flex items-center justify-center hover:bg-primary hover:border-none hover:text-white'>{qty}</div>
+                                    <div className='border border-[#979797] size-11 text-2xl flex items-center justify-center hover:bg-primary hover:border-none hover:text-white cursor-pointer select-none' onClick={() => setQty(q => q + 1)}>+</div>
                                 </div>
-                                <div className='w-41.25 h-11 border border-[#979797] flex items-center justify-center hover:bg-primary hover:border-none hover:text-white'>Buy Now</div>
-                                <div className='border border-[#979797] flex items-center justify-center'><CiHeart className='text-[32px] size-10 hover:bg-primary hover:border-none hover:text-white' /></div>
+                                <div className='w-41.25 h-11 border border-[#979797] flex items-center justify-center hover:bg-primary hover:border-none hover:text-white cursor-pointer' onClick={handleBuyNow}>Buy Now</div>
+                                <div onClick={handleWishlist} className='border border-[#979797] flex items-center justify-center cursor-pointer'><CiHeart className='text-[32px] size-10 hover:bg-primary hover:border-none hover:text-white' /></div>
                             </div>
                             <div className='border border-[#979797] rounded-sm '>
                                 <div className='pt-6 pr-13 pb-4 pl-4 border-b border-[#979797] flex gap-4'>

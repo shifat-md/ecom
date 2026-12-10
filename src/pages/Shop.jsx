@@ -20,10 +20,11 @@ const Shop = () => {
     useEffect(() => {
         fetch('https://dummyjson.com/products')
             .then(res => res.json())
-            .then((data) => dispatch(ProductReducer(data.products)))
+            .then((data) => dispatch(ProductReducer(data.products || [])))
             // .then((data) => setProducts(data.products))
-            .then(()=> setLoading(false))
-    }, [])
+            .catch((error) => console.error('Failed to load products:', error))
+            .finally(() => setLoading(false))
+    }, [dispatch])
 
    
     const uniqueCategory = [...new Set((products || []).map((item)=> item.category))]

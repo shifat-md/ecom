@@ -1,16 +1,18 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Container from './Container'
 import Logo from '../assets/Logo.png'
 import { CiHeart } from "react-icons/ci";
 import { IoCartOutline } from "react-icons/io5";
 import { HiOutlineMagnifyingGlass } from "react-icons/hi2";
 import { NavLink, useNavigate } from "react-router";
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { ProductReducer } from '../Slices/ProductSlice';
 import { FaBars } from "react-icons/fa";
 
 const NavBar = () => {
 
   let navigate = useNavigate()
+  const dispatch = useDispatch()
 
   const data = useSelector((state) => state.Products.Cart)
   const allData = useSelector((state) => state.Products.value)
@@ -19,6 +21,22 @@ const NavBar = () => {
   const [show, setShow] = useState(true)
   const [search, setSearch] = useState("")
   const [filterdata, setFilterdata] = useState([])
+
+  // load products for search when they are not in the store yet (e.g. on Home)
+  useEffect(() => {
+    if (allData.length === 0) {
+      fetch('https://dummyjson.com/products')
+        .then(res => res.json())
+        .then((data) => dispatch(ProductReducer(data.products || [])))
+        .catch((error) => console.error('Failed to load products:', error))
+    }
+  }, [allData.length, dispatch])
+
+  const handleResultClick = (id) => {
+    setSearch("")
+    setFilterdata([])
+    navigate(`/productDetails/${id}`)
+  }
 
   const handleChange = (e) =>{
     const value = e.target.value;
@@ -48,12 +66,12 @@ const NavBar = () => {
               </ul>
               <div className='lg:flex flex-col lg:flex-row gap-y-5 gap-x-12'>
                 <div className='hidden lg:flex relative py-1.75 pl-5 bg-[#F5F5F5]'>
-                  <input type="text" onChange={handleChange} className='pr-17.5' placeholder='What are you looking for?' />
+                  <input type="text" value={search} onChange={handleChange} className='pr-17.5' placeholder='What are you looking for?' />
                   <HiOutlineMagnifyingGlass className='absolute top-2 right-3 text-2xl' />
                   <ul className='w-full bg-white text-black absolute top-10'>
                     {
                       filterdata.map((item)=>{
-                        return <li className='py-2 px-4 cursor-pointer flex gap-4 items-center' key={item.id}>
+                        return <li onClick={() => handleResultClick(item.id)} className='py-2 px-4 cursor-pointer flex gap-4 items-center' key={item.id}>
                           <img className='w-12.5 h-12.5' src={item.thumbnail} alt="" />
                           {item.title}
                           </li>

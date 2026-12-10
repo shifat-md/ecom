@@ -1,11 +1,14 @@
-import React from 'react'
+﻿import React from 'react'
 import Container from './Container'
 import BreadCrumbs from './BreadCrumbs'
 import CartItem from './CartItem'
 import { useSelector } from 'react-redux'
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 
 const Cart = () => {
+
+    const navigate = useNavigate()
+    const handleNavigation = (path) => navigate(path)
 
     const data = useSelector((state) => state.Products.Cart)
     const subTotal = data.reduce((total, item) => {
@@ -29,6 +32,7 @@ const Cart = () => {
                         data.map((item) => {
                             const quantity = Number.isFinite(Number(item.quan)) ? Number(item.quan) : 1
                             return <CartItem
+                                key={item.id}
                                 imgSrc={item.thumbnail}
                                 id={item.id}
                                 quan={quantity}
@@ -82,7 +86,7 @@ const Cart = () => {
                                     ${(Number(subTotal) + (data.length > 0 ? 1 : 0)).toFixed(2)}
                                 </span>
                             </div>
-                            <button onClick={() => handleNavigation("/Checkout")} className='flex items-center justify-center mx-auto mt-10 px-12 py-4 bg-primary rounded-sm text-white cursor-pointer'>
+                            <button onClick={() => handleNavigation("/checkout")} className='flex items-center justify-center mx-auto mt-10 px-12 py-4 bg-primary rounded-sm text-white cursor-pointer'>
                                 Process to checkout
                             </button>
                         </div>

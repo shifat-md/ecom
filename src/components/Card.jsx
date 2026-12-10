@@ -52,27 +52,37 @@ const Card = ({ id, imgSrc, percent, title, price, disPrice, review, rating, pro
 
     let dispatch = useDispatch()
 
+    // Static cards (no API data) get a product object built from their props
+    const itemData = productDetails || {
+        id: id ?? title,
+        title,
+        price: Number(disPrice),
+        thumbnail: imgSrc,
+        discountPercentage: percent,
+    }
+    const itemId = itemData.id
+
     const handleCart = () => {
-        const matchItem = cartItems.some(item => item.id === id)
+        const matchItem = cartItems.some(item => item.id === itemId)
 
         if (matchItem) {
             notify(true)
             return
         }
 
-        dispatch(CartReducer({...productDetails , quan: 1 }))
-        dispatch(subTotalReducer),
+        dispatch(CartReducer({ ...itemData, quan: 1 }))
+        dispatch(subTotalReducer())
         notify(false)
     }
     const handleWishCart = () => {
-        const matchItem = wishlistItems.some(item => item.id === id)
+        const matchItem = wishlistItems.some(item => item.id === itemId)
 
         if (matchItem) {
             notify(true)
             return
         }
 
-        dispatch(WishlistReducer(productDetails))
+        dispatch(WishlistReducer(itemData))
         notify(false)
     }
 

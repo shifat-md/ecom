@@ -11,7 +11,7 @@ const Wishlist = () => {
 
     const handleAddToCart = (item) => {
         if (!cart.some((cartItem) => cartItem.id === item.id)) {
-            dispatch(CartReducer(item))
+            dispatch(CartReducer({ ...item, quan: 1 }))
         }
     }
 
@@ -34,7 +34,7 @@ const Wishlist = () => {
                                         className='w-full h-55 object-contain px-8 py-5'
                                         alt={item.title}
                                     />
-                                     <span onClick={()=> dispatch(removeWishlistReducer(id))} className='cursor-pointer bg-primary size-5 rounded-full text-white flex justify-center items-center absolute top-0 left-0'>x</span>
+                                     <span onClick={()=> dispatch(removeWishlistReducer(item.id))} className='cursor-pointer bg-primary size-5 rounded-full text-white flex justify-center items-center absolute top-0 left-0'>x</span>
                                     
                                     {/* <button
                                         onClick={() => dispatch(removeWishlistReducer(item.id))}
